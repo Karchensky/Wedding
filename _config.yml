@@ -1,4 +1,7 @@
 # Publish the site only. Deployment tools and local review fixtures stay off Pages.
+# Pages matches exclusions by prefix. Keep the public browser client available.
+include:
+  - supabase-config.js
 exclude:
   - README.md
   - docs
@@ -6,7 +9,7 @@ exclude:
   - scripts
   - tests
   - migrations
-  - supabase
+  - supabase/
   - invitations
   - node_modules
   - package.json
