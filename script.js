@@ -3,24 +3,15 @@
  * Castello del Trebbio - May 2027
  */
 
-// State for RSVP flow
-let currentInvitation = null;
-
 // State for photo uploads
 let selectedFiles = [];
 
 document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
-    initRSVPLookup();
     initScrollEffects();
     initGalleryLightbox();
     initLightboxSwipe();
     initPhotoUpload();
-    
-    // Check for invitation code in URL
-    checkURLForCode();
-    
-    // Load shared photos
     loadSharedPhotos();
 });
 
@@ -49,6 +40,7 @@ function initNavigation() {
     navToggle.addEventListener('click', function() {
         navToggle.classList.toggle('active');
         navLinks.classList.toggle('active');
+        navToggle.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
         document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
     });
 
@@ -56,6 +48,7 @@ function initNavigation() {
     links.forEach(function(link) {
         link.addEventListener('click', function() {
             navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
             navLinks.classList.remove('active');
             document.body.style.overflow = '';
         });
@@ -81,435 +74,7 @@ function initNavigation() {
     });
 }
 
-/**
- * Check URL for invitation code parameter
- */
-function checkURLForCode() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const code = urlParams.get('code');
-    
-    if (code) {
-        // Auto-fill the code and trigger lookup
-        const codeInput = document.getElementById('inviteCode');
-        if (codeInput) {
-            codeInput.value = code.toUpperCase();
-            // Small delay to ensure page is ready
-            setTimeout(function() {
-                lookupByCode(code);
-            }, 500);
-        }
-    }
-}
-
-/**
- * RSVP Lookup and Form functionality
- */
-function initRSVPLookup() {
-    const codeForm = document.getElementById('lookupCodeForm');
-    const rsvpForm = document.getElementById('rsvpForm');
-    const changeBtn = document.getElementById('changeInvitation');
-    
-    // Code lookup form
-    if (codeForm) {
-        codeForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const code = document.getElementById('inviteCode').value.trim().toUpperCase();
-            if (code) {
-                lookupByCode(code);
-            }
-        });
-    }
-    
-    // Change invitation button
-    if (changeBtn) {
-        changeBtn.addEventListener('click', function() {
-            resetToLookup();
-        });
-    }
-    
-    // RSVP form submission
-    if (rsvpForm) {
-        rsvpForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            submitRSVP();
-        });
-    }
-}
-
-/**
- * Lookup invitation by code
- */
-async function lookupByCode(code) {
-    hideError();
-    
-    if (supabaseClient) {
-        try {
-            // Use RPC function for secure lookup (inv_type = informal for current RSVP flow)
-            const { data, error } = await supabaseClient
-                .rpc('lookup_invitation', { lookup_code: code.toUpperCase(), inv_type: 'informal' });
-            
-            if (error || !data || data.length === 0) {
-                showError();
-                return;
-            }
-            
-            // RPC returns array, get first result
-            selectInvitation(data[0]);
-        } catch (error) {
-            console.error('Lookup error:', error);
-            showError();
-        }
-    } else {
-        // Demo mode: use sample data
-        const demoInvitations = getDemoInvitations();
-        const found = demoInvitations.find(function(inv) { 
-            return inv.code === code.toUpperCase(); 
-        });
-        
-        if (found) {
-            selectInvitation(found);
-        } else {
-            showError();
-        }
-    }
-}
-
-
-/**
- * Show error message
- */
-function showError() {
-    const errorContainer = document.getElementById('lookupError');
-    if (errorContainer) {
-        errorContainer.classList.remove('hidden');
-    }
-}
-
-/**
- * Hide error message
- */
-function hideError() {
-    const errorContainer = document.getElementById('lookupError');
-    if (errorContainer) {
-        errorContainer.classList.add('hidden');
-    }
-}
-
-/**
- * Select an invitation and show the RSVP form
- */
-function selectInvitation(invitation) {
-    currentInvitation = invitation;
-    
-    // Update header
-    document.getElementById('partyName').textContent = 'Welcome, ' + invitation.party_name + '!';
-    document.getElementById('partyInfo').textContent = (invitation.party_size === 1)
-        ? 'Your party is invited to celebrate with us.'
-        : 'Your party of ' + invitation.party_size + ' is invited to celebrate with us.';
-    
-    // Set hidden fields
-    document.getElementById('invitationId').value = invitation.id;
-    document.getElementById('invitationCode').value = invitation.code;
-    
-    // Pre-fill email if available
-    if (invitation.email) {
-        document.getElementById('email').value = invitation.email;
-    }
-
-    // Build guest list
-    buildGuestList(invitation.guest_names);
-
-    // Pre-fill from existing informal RSVP if any (async, non-blocking)
-    if (supabaseClient) {
-        (async function() {
-            try {
-                const { data } = await supabaseClient.rpc('get_informal_rsvp_by_invitation', { inv_id: invitation.id });
-                const existing = data && data.length > 0 ? data[0] : null;
-                if (existing) {
-                    if (existing.email) document.getElementById('email').value = existing.email;
-                    if (existing.physical_address && document.getElementById('physicalAddress')) document.getElementById('physicalAddress').value = existing.physical_address;
-                    if (existing.message && document.getElementById('message')) document.getElementById('message').value = existing.message;
-                    if (existing.guest_responses && Array.isArray(existing.guest_responses)) {
-                        existing.guest_responses.forEach(function(gr, idx) {
-                            const radio = document.querySelector('input[name="guest_' + idx + '"][value="' + (gr.response || '') + '"]');
-                            if (radio) radio.checked = true;
-                        });
-                    }
-                }
-            } catch (e) { /* ignore */ }
-        })();
-    }
-
-    // Show/hide sections based on party size
-    const castleGroup = document.getElementById('castleGroup');
-    const dietaryGroup = document.getElementById('dietaryGroup');
-    
-    // Show form step
-    document.getElementById('rsvpLookup').classList.add('hidden');
-    document.getElementById('rsvpFormStep').classList.remove('hidden');
-    
-    // Scroll to form
-    document.getElementById('rsvpFormStep').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-/**
- * Build the guest list with planning options: Yes / No / Not sure (for full RSVP later, use Attending/Unable)
- */
-function buildGuestList(guestNames) {
-    const guestList = document.getElementById('guestList');
-    guestList.innerHTML = '';
-    
-    guestNames.forEach(function(name, index) {
-        const isGuest = name.toLowerCase() === 'guest';
-        const displayName = isGuest ? 'Your Guest' : name;
-        
-        const card = document.createElement('div');
-        card.className = 'guest-card';
-        card.innerHTML =
-            '<div class="guest-card-header">' +
-                '<span class="guest-name">' + displayName + '</span>' +
-            '</div>' +
-            '<div class="guest-options">' +
-                '<label class="guest-option">' +
-                    '<input type="radio" name="guest_' + index + '" value="yes" required>' +
-                    '<span class="option-icon"></span>' +
-                    '<span class="option-text">Yes, I plan on attending</span>' +
-                '</label>' +
-                '<label class="guest-option">' +
-                    '<input type="radio" name="guest_' + index + '" value="no" required>' +
-                    '<span class="option-icon"></span>' +
-                    '<span class="option-text">No, it\'s unlikely</span>' +
-                '</label>' +
-                '<label class="guest-option">' +
-                    '<input type="radio" name="guest_' + index + '" value="not_sure" required>' +
-                    '<span class="option-icon"></span>' +
-                    '<span class="option-text">Not sure yet</span>' +
-                '</label>' +
-            '</div>';
-        
-        card.dataset.guestName = name;
-        card.dataset.guestIndex = index;
-        
-        guestList.appendChild(card);
-    });
-}
-
-/**
- * Reset to lookup step
- */
-function resetToLookup() {
-    currentInvitation = null;
-    
-    document.getElementById('rsvpFormStep').classList.add('hidden');
-    document.getElementById('rsvpSuccess').classList.add('hidden');
-    document.getElementById('rsvpLookup').classList.remove('hidden');
-    
-    // Clear forms
-    document.getElementById('inviteCode').value = '';
-    document.getElementById('rsvpForm').reset();
-    
-    hideError();
-}
-
-/**
- * Submit the RSVP
- */
-async function submitRSVP() {
-    console.log('submitRSVP called');
-    
-    if (!currentInvitation) {
-        alert('Please select an invitation first.');
-        return;
-    }
-    
-    // Collect guest responses (planning: yes/no/not_sure per guest)
-    const guestCards = document.querySelectorAll('.guest-card');
-    const guestResponses = [];
-    let allAnswered = true;
-    
-    guestCards.forEach(function(card) {
-        const name = card.dataset.guestName;
-        const index = card.dataset.guestIndex;
-        const selectedRadio = card.querySelector('input[name="guest_' + index + '"]:checked');
-        
-        if (!selectedRadio) {
-            allAnswered = false;
-            return;
-        }
-        
-        guestResponses.push({
-            name: name,
-            response: selectedRadio.value
-        });
-    });
-    
-    if (!allAnswered) {
-        alert('Please indicate your response for each guest in your party.');
-        return;
-    }
-    
-    const castleRadio = document.querySelector('input[name="castleStay"]:checked');
-    const emailValue = (document.getElementById('email') && document.getElementById('email').value) || '';
-    const physicalAddressValue = (document.getElementById('physicalAddress') && document.getElementById('physicalAddress').value) || '';
-
-    const formData = {
-        invitation_id: currentInvitation.id,
-        guest_responses: guestResponses,
-        dietary_restrictions: (document.getElementById('dietary') && document.getElementById('dietary').value) || '',
-        castle_preference: castleRadio ? castleRadio.value : '',
-        email: emailValue || '',
-        physical_address: physicalAddressValue || '',
-        message: (document.getElementById('message') && document.getElementById('message').value) || ''
-    };
-    
-    console.log('Form data:', formData);
-    
-    // Submit to Supabase or demo mode
-    if (supabaseClient) {
-        try {
-            // Check if planning request already exists (planning requests table, not RSVP)
-            const { data: existingArr } = await supabaseClient
-                .rpc('get_informal_rsvp_by_invitation', { inv_id: currentInvitation.id });
-            const existing = existingArr && existingArr.length > 0 ? existingArr[0] : null;
-
-            let result;
-            if (existing) {
-                result = await supabaseClient.rpc('update_informal_rsvp', {
-                    inv_id: currentInvitation.id,
-                    p_guest_responses: guestResponses,
-                    p_message: formData.message || '',
-                    p_email: formData.email || '',
-                    p_physical_address: formData.physical_address || null
-                });
-            } else {
-                result = await supabaseClient.rpc('insert_informal_rsvp', {
-                    inv_id: currentInvitation.id,
-                    p_guest_responses: guestResponses,
-                    p_message: formData.message || '',
-                    p_email: formData.email || '',
-                    p_physical_address: formData.physical_address || null
-                });
-            }
-            
-            console.log('Result:', result);
-            
-            // Check for Supabase-level error
-            if (result.error) {
-                console.error('RSVP error:', result.error);
-                alert('There was an error submitting your response. Please try again.');
-                return;
-            }
-            
-            // Check for RPC function error
-            if (result.data && result.data.success === false) {
-                console.error('RSVP error:', result.data.error);
-                alert('There was an error submitting your response: ' + result.data.error);
-                return;
-            }
-            
-            showSuccess(guestResponses);
-        } catch (error) {
-            console.error('RSVP error:', error);
-            alert('There was an error submitting your response. Please try again.');
-        }
-    } else {
-        console.log('Demo mode - RSVP Data:', formData);
-        showSuccess(guestResponses);
-    }
-}
-
-/**
- * Show success message (supports planning response: yes/no/not_sure and full RSVP attending)
- * Priority: (1) any yes → thrilled; (2) any not sure → follow up; (3) all no → sorry you'll be missed
- */
-function showSuccess(guestResponses) {
-    const totalCount = guestResponses.length;
-    const hasResponse = function(g) { return g.response !== undefined; };
-    const hasAttending = function(g) { return g.attending === true; };
-    const yesCount = guestResponses.filter(function(g) { return g.response === 'yes' || g.attending === true; }).length;
-    const noCount = guestResponses.filter(function(g) { return g.response === 'no' || g.attending === false; }).length;
-    const notSureCount = guestResponses.filter(function(g) { return g.response === 'not_sure'; }).length;
-
-    let message;
-    if (hasResponse(guestResponses[0])) {
-        // Informal flow: yes / not_sure / no
-        if (yesCount > 0) {
-            message = 'Thanks for letting us know. We are thrilled that you will be joining us! We will be in touch with more details as we get closer.';
-        } else if (notSureCount > 0) {
-            message = 'Thanks for letting us know. No problem—we\'ll follow up as we get closer, your response still helps us plan!';
-        } else {
-            message = 'Thanks for letting us know. We are sorry you will not be able to join us. You will be missed!';
-        }
-    } else {
-        // Formal flow (attending / declined)
-        if (yesCount > 0) {
-            message = 'Thanks for letting us know. We are thrilled that you will be joining us! We will be in touch with more details as we get closer.';
-        } else if (notSureCount > 0) {
-            message = 'Thanks for letting us know. No problem—we\'ll follow up as we get closer, your response still helps us plan!';
-        } else {
-            message = 'Thanks for letting us know. We are sorry you will not be able to join us. You will be missed!';
-        }
-    }
-
-    document.getElementById('successMessage').textContent = message;
-
-    document.getElementById('rsvpFormStep').classList.add('hidden');
-    document.getElementById('rsvpSuccess').classList.remove('hidden');
-    document.getElementById('rsvpSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-/**
- * Demo invitations for testing without Supabase
- */
-function getDemoInvitations() {
-    return [
-        {
-            id: 'demo-1',
-            code: 'SMITH01',
-            party_name: 'The Smith Family',
-            guest_names: ['John Smith', 'Jane Smith', 'Tommy Smith', 'Sarah Smith'],
-            party_size: 4,
-            email: 'john.smith@email.com'
-        },
-        {
-            id: 'demo-2',
-            code: 'JONES02',
-            party_name: 'Michael & Lisa Jones',
-            guest_names: ['Michael Jones', 'Lisa Jones'],
-            party_size: 2,
-            email: 'mjones@email.com'
-        },
-        {
-            id: 'demo-3',
-            code: 'BROWN03',
-            party_name: 'David Brown',
-            guest_names: ['David Brown'],
-            party_size: 1,
-            email: 'dbrown@email.com'
-        },
-        {
-            id: 'demo-4',
-            code: 'WILSON4',
-            party_name: 'The Wilson Family',
-            guest_names: ['Robert Wilson', 'Emily Wilson', 'Jack Wilson'],
-            party_size: 3,
-            email: 'rwilson@email.com'
-        },
-        {
-            id: 'demo-5',
-            code: 'TAYLOR5',
-            party_name: 'Sarah Taylor & Guest',
-            guest_names: ['Sarah Taylor', 'Guest'],
-            party_size: 2,
-            email: 'staylor@email.com'
-        }
-    ];
-}
-
-/**
- * Gallery Lightbox functionality
- */
-let galleryImages = [];
+const galleryImages = [];
 let currentGalleryIndex = 0;
 
 function initGalleryLightbox() {
@@ -688,8 +253,8 @@ function initScrollEffects() {
         });
     }, observerOptions);
 
-    // Observe glass cards for animation
-    document.querySelectorAll('.glass-card').forEach(function(card) {
+    // Keep the interactive cards visible whenever guests navigate to them.
+    document.querySelectorAll('.glass-card:not(.rsvp-card, .photo-upload-card)').forEach(function(card) {
         card.style.opacity = '0';
         observer.observe(card);
     });

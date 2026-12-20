@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emily & Bryan | Castello del Trebbio | May 24-27, 2027</title>
     <meta name="description" content="Join us for our wedding celebration at Castello del Trebbio in Tuscany, Italy - May 24-27, 2027">
@@ -11,14 +12,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=formal-20261220">
+    <link rel="stylesheet" href="rsvp.css?v=formal-20261220">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="main-nav" id="mainNav">
         <div class="nav-container">
             <a href="#home" class="nav-logo">E & B</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -131,12 +133,12 @@
                                 <span class="event-name">Wedding Ceremony</span>
                             </div>
                             <div class="event">
-                                <span class="event-time">5:30 PM</span>
-                                <span class="event-name">Cocktail Hour</span>
+                                <span class="event-time">5:00 PM</span>
+                                <span class="event-name">Aperitif</span>
                             </div>
                             <div class="event">
                                 <span class="event-time">Evening</span>
-                                <span class="event-name">Reception Dinner</span>
+                                <span class="event-name">Dinner & Reception</span>
                             </div>
                             <div class="event">
                                 <span class="event-time">Until 1:30 AM</span>
@@ -157,11 +159,11 @@
                             </div>
                             <div class="event">
                                 <span class="event-time">Afternoon</span>
-                                <span class="event-name">Pool, Cooking Class, Hiking, or Relax</span>
+                                <span class="event-name">Pool, Hiking & Time at the Castle, Horseback Riding or a Day Trip to Florence</span>
                             </div>
                             <div class="event">
-                                <span class="event-time">6:00 PM</span>
-                                <span class="event-name">Farewell Pizza Party</span>
+                                <span class="event-time">7:00 PM</span>
+                                <span class="event-name">Farewell Dinner</span>
                             </div>
                         </div>
                     </div>
@@ -197,13 +199,13 @@
                 <h3>Castello del Trebbio</h3>
                 <p class="accommodation-subtitle">Stay where the celebration happens</p>
                 <div class="accommodation-details">
-                    <p>We have reserved the entire castle grounds & surrounding villas for our wedding weekend. Staying on-site means you will be steps away from every event and can fully immerse yourself in the Tuscan experience.</p>
-                    
+                    <p>Join us at the castle for all three nights, May 24–27. The estate’s villas vary in size and amenities. Some are private, while others have a shared kitchen or living room.</p>
+
                     <div class="accommodation-pricing">
                         <div class="price">$500</div>
                         <div class="price-details">
                             <span>per room for all 3 nights (Monday to Thursday)</span>
-                            <span class="price-includes">Includes breakfast daily, all event meals, wine, and beverages</span>
+                            <span class="price-includes">Includes breakfast or brunch each morning, all three dinners, wine and beverages</span>
                         </div>
                     </div>
                 </div>
@@ -211,8 +213,28 @@
 
             <div class="glass-card accommodation-note-card">
                 <h3>Off-Site Accommodations</h3>
-                <p>Since we have the entire castle venue, our first priority is filling the on-site rooms. Once formal RSVP responses are in and we know our final count, we will share off-site alternatives if needed.</p>
-                <p>The venue is just 30 minutes from Florence, which offers plenty of hotel options at various price points.</p>
+                <p>We’ll share nearby recommendations with guests staying off-site. If the castle fills up, we’ll arrange a wedding-day shuttle to and from one of those locations for guests staying there. We especially recommend renting a car if you’re staying off-site.</p>
+            </div>
+            <div class="glass-card accommodation-note-card">
+                <h3>While You’re Here</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>When can we check in?</h4>
+                        <p>Monday from 3:45 to 5:30 PM, before the 6 PM tour. Check-out is Thursday by 10 AM. Please tell us if you’ll arrive outside that window.</p>
+                    </div>
+                    <div class="tip">
+                        <h4>What about lunch?</h4>
+                        <p>We’ll stock the villa kitchens with groceries, snacks and drinks. You can also grab a light lunch at the on-site Agri Bar.</p>
+                    </div>
+                    <div class="tip">
+                        <h4>What should we pack?</h4>
+                        <p>Formal attire for Tuesday, casual clothes for the other days, comfortable shoes for the stone paths and a swimsuit for the pool.</p>
+                    </div>
+                    <div class="tip">
+                        <h4>Who’s included in our invitation?</h4>
+                        <p>Your RSVP lists everyone invited in your party. Please reach out to Emily or Bryan about children, accessibility or any special arrangements.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -223,66 +245,77 @@
             <h2 class="section-title">Getting There</h2>
             
             <div class="travel-intro glass-card">
-                <p>Castello del Trebbio is located approximately 20 kilometers northeast of Florence, in the heart of the Chianti wine region. The journey from the airports is scenic and straightforward.</p>
+                <p>Castello del Trebbio is in the hills northeast of Florence.</p>
+                <p>Via Santa Brigida 9, 50065 Pontassieve, Italy</p>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Castello+del+Trebbio+Via+Santa+Brigida+9+Pontassieve" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
             </div>
 
             <div class="travel-grid">
                 <div class="glass-card travel-card">
-                    <h3>From Florence Airport (FLR)</h3>
-                    <div class="travel-distance">Recommended | 45 minutes</div>
+                    <h3>Getting to Florence</h3>
+                    <div class="travel-distance">By plane or train</div>
                     <div class="travel-options">
                         <div class="travel-option">
-                            <h4>Rental Car</h4>
-                            <p>Most flexible option. Major rental agencies at the airport. GPS recommended for navigating Tuscan roads.</p>
+                            <h4>From Buffalo & Western New York</h4>
+                            <p>Our pick is a nonstop flight from Toronto Pearson (YYZ) to Rome (FCO), then a train to Florence. It can be faster and less expensive than a connecting flight. Allow time for the border crossing and parking, or spend the night in Toronto.</p>
                         </div>
                         <div class="travel-option">
-                            <h4>Private Transfer</h4>
-                            <p>We can assist with arranging a private transfer upon request.</p>
+                            <h4>From Rome, Pisa or Bologna</h4>
+                            <p>From Rome Fiumicino, take the Leonardo Express to Roma Termini, then a high-speed train to Firenze Santa Maria Novella. That’s also the station to look for when traveling from Pisa or Bologna.</p>
                         </div>
                         <div class="travel-option">
-                            <h4>Taxi</h4>
-                            <p>Available at the airport. Approximate cost: 60-80 EUR to the castle.</p>
+                            <h4>Flying into Florence (FLR)</h4>
+                            <p>If you’re connecting through New York, check that both flights use the same airport. Once in Florence, you can head straight to the castle.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="glass-card travel-card">
-                    <h3>From Rome Fiumicino (FCO)</h3>
-                    <div class="travel-distance">3-3.5 hours</div>
+                    <h3>Getting to the Castle</h3>
+                    <div class="travel-distance">Monday check-in from 3:45 to 5:30 PM</div>
                     <div class="travel-options">
                         <div class="travel-option">
-                            <h4>High-Speed Train + Transfer</h4>
-                            <p>Take the Frecciarossa or Italo train from Roma Termini to Firenze Santa Maria Novella (1.5 hours). Then taxi or rental car to the castle.</p>
+                            <h4>Rental Car</h4>
+                            <p>We recommend renting a car in Florence or at the airport. It’s the easiest way to reach the estate and explore Tuscany at your own pace.</p>
                         </div>
                         <div class="travel-option">
-                            <h4>Rental Car</h4>
-                            <p>Scenic drive through Umbria and Tuscany. Approximately 280 km via A1 Autostrada.</p>
+                            <h4>Private Transfer or Taxi</h4>
+                            <p>You can book a taxi or private transfer in advance for your arrival on May 24. Be sure to arrange your return ride for May 27 as well.</p>
+                        </div>
+                        <div class="travel-option">
+                            <h4>Shared Shuttle</h4>
+                            <p>If you’d like a ride from Firenze Santa Maria Novella train station on May 24 and back on May 27, let us know in your RSVP. We’ll follow up about pickup times before booking.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="glass-card travel-tips">
-                <h3>From Buffalo / Western NY</h3>
+                <h3>Useful Tips</h3>
                 <div class="tips-grid">
                     <div class="tip">
-                        <h4>Toronto Pearson (YYZ)</h4>
-                        <p>Just 1.5 hours from Buffalo. Air Canada offers direct flights to Rome (FCO). Often better prices and schedules than US options.</p>
+                        <h4>Passports</h4>
+                        <p>Your U.S. passport must be valid for at least three months after you leave the Schengen Area.</p>
                     </div>
                     <div class="tip">
-                        <h4>Buffalo to NYC Connection</h4>
-                        <p>Fly Buffalo to JFK/Newark, then connect to Rome or Florence. More options but longer travel day.</p>
+                        <h4>Driving in Italy</h4>
+                        <p>To drive in Italy with a U.S. license, carry your license along with an International Driving Permit or an official Italian translation.</p>
                     </div>
                     <div class="tip">
-                        <h4>Consider a Stopover</h4>
-                        <p>Breaking up the journey with a night in Toronto, NYC, or a European hub can make the trip more comfortable.</p>
+                        <h4>Staying Connected</h4>
+                        <p>If your phone is unlocked and supports eSIMs, compare an Italy or Europe travel eSIM with your carrier’s roaming plan. It’s handy for maps and train tickets.</p>
                     </div>
                     <div class="tip">
-                        <h4>Passport Note</h4>
-                        <p>Flying to Italy requires a valid passport. Ensure yours is valid for at least 6 months beyond your travel dates.</p>
+                        <h4>Outlets & Chargers</h4>
+                        <p>Pack a plug adapter for Italy. Most phone chargers work with both U.S. and Italian voltage, but other electronics may not. Check before plugging them in, especially hair dryers and straighteners.</p>
+                    </div>
+                    <div class="tip">
+                        <h4>Free Audio Tours</h4>
+                        <p>Download a Florence walking tour in the free <a href="https://www.ricksteves.com/watch-read-listen/audio/audio-europe" target="_blank" rel="noopener noreferrer">Rick Steves Audio Europe app</a> before you go. Bring headphones and explore at your own pace.</p>
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -328,6 +361,42 @@
                         <li>San Gimignano (1.5 hours)</li>
                         <li>Lucca (1.5 hours)</li>
                         <li>Pisa (1.5 hours)</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card explore-card">
+                    <div class="explore-category">A Favorite of Ours</div>
+                    <h3>Val d’Orcia</h3>
+                    <p>We loved the winding roads and hilltop villages of southern Tuscany. Give yourself a couple of days here, with time to pull over for the views.</p>
+                    <ul class="explore-highlights">
+                        <li>San Quirico d’Orcia</li>
+                        <li>Chapel of the Madonna di Vitaleta</li>
+                        <li>Bagno Vignoni’s thermal square</li>
+                        <li>Brunello tasting in Montalcino</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card explore-card">
+                    <div class="explore-category">Hill Towns</div>
+                    <h3>Pienza & Nearby Villages</h3>
+                    <p>Start in Pienza with a walk along the edge of town overlooking the valley. Stay for lunch, then wander the medieval lanes of nearby Monticchiello.</p>
+                    <ul class="explore-highlights">
+                        <li>Piazza Pio II in Pienza</li>
+                        <li>Local pecorino and handmade pici</li>
+                        <li>Monticchiello’s stone streets</li>
+                        <li>Piazza Grande in Montepulciano</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card explore-card">
+                    <div class="explore-category">Umbria</div>
+                    <h3>Orvieto</h3>
+                    <p>Another favorite of ours, especially if you’re heading south toward Rome. Ride the funicular up to the old town and spend the afternoon exploring on foot.</p>
+                    <ul class="explore-highlights">
+                        <li>Orvieto’s Duomo</li>
+                        <li>St. Patrick’s Well</li>
+                        <li>Views over the valley</li>
+                        <li>Lunch in the historic center</li>
                     </ul>
                 </div>
 
@@ -442,113 +511,96 @@
         </div>
     </div>
 
-    <!-- Informal RSVP -->
     <section id="rsvp" class="section rsvp">
         <div class="container">
             <div class="section-head">
-                <h2 class="section-title">Informal RSVP</h2>
-                <p class="section-subtitle">Please respond by May 30, 2026</p>
+                <h2 class="section-title">RSVP</h2>
+                <p class="section-subtitle">Kindly reply by <time datetime="2027-03-01">March 1, 2027</time></p>
             </div>
-
             <div class="glass-card rsvp-card">
-                <!-- Step 1: Lookup -->
-                <div id="rsvpLookup" class="rsvp-step">
-                    <p class="rsvp-intro">Enter your invitation code to view your details and indicate your likelihood of attending.</p>
-                    
-                    <form id="lookupCodeForm" class="lookup-form">
+                <div id="rsvpLookup">
+                    <p class="rsvp-intro">Use the code on your invitation to reply for your party. Keep it handy if you’d like to make changes later.</p>
+                    <form id="lookupCodeForm" class="lookup-form" method="post">
                         <div class="form-group">
-                            <label for="inviteCode">Invitation Code</label>
-                            <input type="text" id="inviteCode" name="inviteCode" placeholder="e.g., SMITH01" maxlength="20" style="text-transform: uppercase;">
+                            <label for="inviteCode">Invitation code</label>
+                            <input type="text" id="inviteCode" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
                         </div>
-                        <button type="submit" class="submit-btn">Find My Invitation</button>
+                        <button type="submit" class="submit-btn" disabled>Open My RSVP</button>
                     </form>
-
-                    <div id="lookupError" class="lookup-error hidden">
-                        <p>We couldn't find that invitation. Please check your code and try again.</p>
-                    </div>
+                    <p id="lookupError" class="lookup-error" role="alert" hidden></p>
                 </div>
-
-                <!-- Step 2: RSVP Form (shown after lookup) -->
-                <div id="rsvpFormStep" class="rsvp-step hidden">
-                    <div id="invitationHeader" class="invitation-header">
-                        <h3 id="partyName">Welcome!</h3>
+                <div id="rsvpFormStep" hidden>
+                    <div class="invitation-header">
+                        <h3 id="partyName" tabindex="-1"></h3>
                         <p id="partyInfo" class="party-info"></p>
-                        <button type="button" id="changeInvitation" class="change-btn">Not you? Search again</button>
+                        <button type="button" data-close-rsvp class="change-btn">Close RSVP</button>
                     </div>
-
-                    <form id="rsvpForm" class="rsvp-form">
-                        <input type="hidden" id="invitationId" name="invitationId">
-                        <input type="hidden" id="invitationCode" name="invitationCode">
-
-                        <div id="guestList" class="guest-list">
-                            <!-- Guest cards will be inserted here dynamically -->
-                        </div>
-
-                        <div class="form-group" id="dietaryGroup" style="display:none;">
-                            <label for="dietary">Dietary Restrictions or Allergies</label>
-                            <textarea id="dietary" name="dietary" placeholder="Please list any allergies or dietary requirements for your party"></textarea>
-                        </div>
-
-                        <div class="form-group" id="castleGroup" style="display:none;">
-                            <label>Accommodation Preference</label>
-                            <p class="form-hint">The castle accommodates 51 guests. We may adjust based on final attendance.</p>
-                            <div class="radio-group radio-group-vertical">
-                                <label class="radio-label">
-                                    <input type="radio" name="castleStay" value="yes">
-                                    <span class="radio-custom"></span>
-                                    We would prefer to stay at the castle ($500/room for 3 nights, all meals included)
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="castleStay" value="no">
-                                    <span class="radio-custom"></span>
-                                    We would prefer to stay off-site
-                                </label>
+                    <form id="rsvpForm" class="rsvp-form" method="post" autocomplete="off">
+                        <div id="guestList" class="guest-list"></div>
+                        <fieldset id="lodgingChoice" class="formal-fields" hidden disabled>
+                            <div class="form-group">
+                                <label for="accommodation">Where would you prefer to stay?</label>
+                                <p class="form-hint" id="accommodationHint">We’ll fill the castle rooms first and coordinate with everyone after the RSVPs are in. If you’re unsure, choose your preference for now and leave us a note below.</p>
+                                <select id="accommodation" name="accommodation" aria-describedby="accommodationHint stayLength" required>
+                                    <option value="">Choose one</option>
+                                    <option value="onsite">On-site, May 24–27</option>
+                                    <option value="offsite">Off-site</option>
+                                </select>
+                                <p class="form-hint" id="stayLength">All three nights, meals and events on your invitation are included. Your room will be stocked with food and drinks, too. Once we confirm availability, we’ll ask for $500 per room in March to secure your stay.</p>
+                                <p class="form-hint" id="offsiteHint" hidden>Your acceptance includes the wedding and reception. We’ll send you nearby lodging recommendations.</p>
                             </div>
-                        </div>
-
-                        <div class="form-group" id="emailGroup">
-                            <label for="email">Email Address (for updates, optional)</label>
-                            <input type="email" id="email" name="email" placeholder="your@email.com">
-                        </div>
-
-                        <div class="form-group" id="addressGroup">
-                            <label for="physicalAddress">Mailing Address (so we can send your formal invitation later)</label>
-                            <textarea id="physicalAddress" name="physicalAddress" placeholder="Street, city, state/region, postal code, country" rows="3"></textarea>
-                        </div>
-
+                        </fieldset>
+                        <div id="guestDetailsList" class="guest-list" hidden></div>
+                        <fieldset id="partyLogistics" class="guest-card formal-fields" hidden disabled>
+                            <legend class="guest-name">For your household</legend>
+                            <div class="form-group">
+                                <label for="transport">How will you get to and from the castle?</label>
+                                <p class="form-hint" id="transportHint">We recommend renting a car. Let us know if you’ll make your own arrangements or prefer a shuttle. If there’s enough interest, a shuttle will run from Florence’s Santa Maria Novella train station on May 24 and back on May 27 at designated times. We’ll follow up before booking.</p>
+                                <select id="transport" name="transport" aria-describedby="transportHint" required>
+                                    <option value="">Choose one</option>
+                                    <option value="rental">We’ll rent a car</option>
+                                    <option value="own">Other arrangements</option>
+                                    <option value="shuttle">Round-trip station shuttle</option>
+                                </select>
+                            </div>
+                        </fieldset>
                         <div class="form-group">
-                            <label for="message">Message for Emily & Bryan (Optional)</label>
-                            <textarea id="message" name="message" placeholder="We'd love to hear from you"></textarea>
+                            <label for="partyMessage">Any questions or special requirements? (optional)</label>
+                            <p class="form-hint">Tell us what would make travel or your stay easier, or reach out to either of us directly. We’re happy to help.</p>
+                            <textarea id="partyMessage" name="message" maxlength="1000"></textarea>
                         </div>
-
-                        <button type="submit" class="submit-btn">Submit response</button>
+                        <fieldset id="checkIn" class="guest-card formal-fields" hidden disabled>
+                            <legend class="guest-name">Castle check-in (optional)</legend>
+                            <p class="form-hint">Italian law requires the castle to register overnight guests and verify their identity. Sharing these details now will speed up check-in. You can also provide them when you arrive. Please bring your passport either way.</p>
+                            <p class="form-hint">For privacy, saved check-in details won’t appear here again. Leave fields blank to keep them or enter corrections below.</p>
+                            <div id="checkInGuests" class="formal-fields"></div>
+                        </fieldset>
+                        <p id="formError" class="lookup-error" role="alert" tabindex="-1" hidden></p>
+                        <button type="submit" class="submit-btn">Save RSVP</button>
                     </form>
                 </div>
-
-                <!-- Step 3: Success -->
-                <div id="rsvpSuccess" class="rsvp-step rsvp-success hidden">
-                    <div class="success-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
+                <div id="rsvpSuccess" class="rsvp-success" hidden>
+                    <h3 id="rsvpThanks" tabindex="-1">Thank you for replying!</h3>
+                    <p id="responseSummary"></p>
+                    <ul id="guestSummary" class="guest-summary"></ul>
+                    <p id="rsvpFollowUp">We’ll follow up directly with room assignments and any activity or transportation arrangements. You can update your RSVP or add travel details when you know them.</p>
+                    <div class="rsvp-actions">
+                        <button type="button" id="editRsvp" class="change-btn">Edit RSVP</button>
+                        <button type="button" data-close-rsvp class="change-btn">Close RSVP</button>
                     </div>
-                    <h3>Thank You!</h3>
-                    <p id="successMessage">Your response has been received. This helps us plan—we’ll be in touch with more details as we get closer.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Photo Sharing -->
     <section id="photos" class="section photos">
         <div class="container">
             <div class="section-head">
                 <h2 class="section-title">Share Your Memories</h2>
-                <p class="section-subtitle">Upload photos from the celebration for everyone to enjoy</p>
+                <p class="section-subtitle">During our celebration, you can share photos directly to our wedding gallery.</p>
             </div>
 
-            <div class="glass-card photo-upload-card">
+            <div class="glass-card photo-upload-card" id="photoUploadCard">
                 <form id="photoUploadForm" class="photo-upload-form">
                     <div class="upload-zone" id="uploadZone">
                         <input type="file" id="photoInput" name="photo" accept="image/*" multiple hidden>
@@ -594,7 +646,7 @@
                 </div>
             </div>
 
-            <div class="shared-photos-section">
+            <div class="shared-photos-section" id="sharedPhotoSection">
                 <h3 class="shared-photos-title">Shared by Guests</h3>
                 <div class="photo-filter-wrapper">
                     <input type="text" id="photoFilter" class="photo-filter-input" placeholder="Filter by name or caption...">
@@ -620,8 +672,9 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script src="script.js"></script>
+    <script src="supabase-config.js?v=formal-20261220"></script>
+    <script src="script.js?v=formal-20261220"></script>
+    <script src="rsvp.js?v=formal-20261220"></script>
 </body>
 </html>
 

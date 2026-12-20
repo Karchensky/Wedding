@@ -1,0 +1,16 @@
+# Publish the site only. Deployment tools and local review fixtures stay off Pages.
+exclude:
+  - README.md
+  - docs
+  - data
+  - scripts
+  - tests
+  - migrations
+  - supabase
+  - invitations
+  - node_modules
+  - package.json
+  - package-lock.json
+  - .env
+  - .vscode
+  - .gitignore

@@ -1,66 +1,39 @@
 /**
- * Database migration runner
- * Executes all .sql files in migrations/ against Supabase
- * 
- * Usage: npm run migrate
- * Requires: DATABASE_URL in .env
+ * Apply one explicitly selected migration. The production launch guide uses
+ * the Supabase SQL Editor, which avoids replaying historical migrations.
  */
-
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const { Client } = require('pg');
-const fs = require('fs');
-const path = require('path');
-
-const DATABASE_URL = process.env.DATABASE_URL;
-
-if (!DATABASE_URL) {
-    console.error('DATABASE_URL not found in .env');
-    process.exit(1);
-}
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
 
 async function runMigration() {
-    const migrationsDir = path.join(__dirname, '..', 'migrations');
-    const files = fs.readdirSync(migrationsDir)
-        .filter(f => f.endsWith('.sql'))
-        .sort();
-
-    if (files.length === 0) {
-        console.log('No migration files found.');
-        return;
+    const [file, ...other] = process.argv.slice(2);
+    if (!file || other.length || !/^\d{3}_[a-z0-9_]+\.sql$/.test(file)) {
+        throw new Error('Specify exactly one migration filename with npm run migrate -- <filename.sql>.');
     }
+    if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing.');
 
+    const sql = readFileSync(resolve(__dirname, '..', 'migrations', file), 'utf8');
+    const connection = new URL(process.env.DATABASE_URL);
+    for (const option of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) connection.searchParams.delete(option);
+    const certificate = process.env.DATABASE_CA_FILE;
     const client = new Client({
-        connectionString: DATABASE_URL,
-        ssl: { rejectUnauthorized: false }
+        connectionString: connection.toString(),
+        ssl: { rejectUnauthorized: true, ca: certificate ? readFileSync(certificate, 'utf8') : undefined }
     });
-
     try {
-        console.log('Connecting to database...');
         await client.connect();
-        console.log('Connected.\n');
-
-        for (const file of files) {
-            const filePath = path.join(migrationsDir, file);
-            const sql = fs.readFileSync(filePath, 'utf8');
-            
-            console.log(`Running: ${file}`);
-            
-            try {
-                await client.query(sql);
-                console.log('  Success\n');
-            } catch (err) {
-                console.error(`  Error: ${err.message}\n`);
-                throw err;
-            }
-        }
-
-        console.log('All migrations completed successfully.');
+        await client.query(sql);
+        console.log('Applied ' + file);
     } catch (error) {
-        console.error('Migration failed:', error.message);
-        process.exit(1);
+        throw new Error('Migration failed (' + (error.code || error.name) + '). Check the target database and migration state.');
     } finally {
         await client.end();
     }
 }
 
-runMigration();
+runMigration().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+});

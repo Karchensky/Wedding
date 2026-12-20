@@ -3,961 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Admin - Emily & Bryan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --color-bg: #1a1a1a;
-            --color-card: #242424;
-            --color-text: #f5f5f0;
-            --color-muted: #888;
-            --color-accent: #c9a962;
-            --color-success: #4ade80;
-            --color-danger: #f87171;
-            --font-heading: 'Bodoni Moda', serif;
-            --font-body: 'Cormorant Garamond', serif;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            background: var(--color-bg);
-            color: var(--color-text);
-            min-height: 100vh;
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        
-        /* Login Screen */
-        .login-screen {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .login-box {
-            background: var(--color-card);
-            padding: 40px;
-            border-radius: 12px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-        }
-        
-        .login-box h1 {
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            margin-bottom: 8px;
-            color: var(--color-accent);
-        }
-        
-        .login-box p {
-            color: var(--color-muted);
-            margin-bottom: 24px;
-        }
-        
-        .login-box input {
-            width: 100%;
-            padding: 14px 18px;
-            font-size: 1rem;
-            font-family: var(--font-body);
-            border: 1px solid #333;
-            border-radius: 8px;
-            background: var(--color-bg);
-            color: var(--color-text);
-            margin-bottom: 16px;
-        }
-        
-        .login-box input:focus {
-            outline: none;
-            border-color: var(--color-accent);
-        }
-        
-        .login-box button {
-            width: 100%;
-            padding: 14px;
-            font-size: 1rem;
-            font-family: var(--font-body);
-            background: var(--color-accent);
-            color: #1a1a1a;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        
-        .login-box button:hover {
-            opacity: 0.9;
-        }
-        
-        .login-error {
-            color: var(--color-danger);
-            margin-top: 12px;
-            display: none;
-        }
-        
-        /* Dashboard */
-        .dashboard {
-            display: none;
-            padding: 24px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .dashboard.active {
-            display: block;
-        }
-        
-        .login-screen.hidden {
-            display: none;
-        }
-        
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #333;
-        }
-        
-        header h1 {
-            font-family: var(--font-heading);
-            font-size: 1.6rem;
-            color: var(--color-accent);
-        }
-        
-        .logout-btn {
-            padding: 8px 16px;
-            font-family: var(--font-body);
-            background: transparent;
-            color: var(--color-muted);
-            border: 1px solid #333;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .logout-btn:hover {
-            color: var(--color-text);
-            border-color: var(--color-text);
-        }
-        
-        /* Stats table - full width, clear labels */
-        .stats-table-wrap {
-            width: 100%;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #333;
-        }
-        .stats-table-wrap table {
-            width: 100%;
-            table-layout: fixed;
-            border-collapse: collapse;
-        }
-        .stats-table-wrap th {
-            padding: 8px 12px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--color-muted);
-            font-weight: 500;
-            border-bottom: 1px solid #333;
-            text-align: center;
-        }
-        .stats-table-wrap td {
-            padding: 14px 12px;
-            text-align: center;
-            border-bottom: 1px solid #333;
-        }
-        .stats-table-wrap .stat-num {
-            font-family: var(--font-heading);
-            font-size: 1.75rem;
-            font-weight: 600;
-            color: var(--color-accent);
-        }
-        .stats-table-wrap .stat-num.success { color: var(--color-success); }
-        .stats-table-wrap .stat-num.danger { color: var(--color-danger); }
-        .stats-table-wrap .stat-label-row th {
-            font-size: 0.7rem;
-            padding: 6px 12px;
-            color: var(--color-muted);
-            opacity: 0.9;
-        }
-        
-        /* Collapsible section */
-        .collapsible-section {
-            background: var(--color-card);
-            border-radius: 12px;
-            margin-bottom: 24px;
-            overflow: hidden;
-        }
-        .collapsible-section .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 24px;
-            cursor: pointer;
-            user-select: none;
-            transition: background 0.2s;
-        }
-        .collapsible-section .section-header:hover {
-            background: rgba(255,255,255,0.03);
-        }
-        .collapsible-section .section-header h2 {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
-            color: var(--color-text);
-            margin: 0;
-        }
-        .collapsible-section .section-toggle {
-            font-size: 1.2rem;
-            color: var(--color-muted);
-            transition: transform 0.2s;
-        }
-        .collapsible-section.collapsed .section-toggle {
-            transform: rotate(-90deg);
-        }
-        .collapsible-section .section-body {
-            padding: 0 24px 24px;
-        }
-        .collapsible-section.collapsed .section-body {
-            display: none;
-        }
-        
-        /* Sections */
-        .section {
-            background: var(--color-card);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-        
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .section h2 {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            color: var(--color-text);
-        }
-        
-        .refresh-btn {
-            padding: 6px 12px;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            background: transparent;
-            color: var(--color-muted);
-            border: 1px solid #333;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .refresh-btn:hover {
-            color: var(--color-accent);
-            border-color: var(--color-accent);
-        }
-        
-        /* Tables */
-        .table-wrapper {
-            overflow-x: auto;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        th, td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid #333;
-        }
-        
-        th {
-            color: var(--color-muted);
-            font-weight: 500;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        
-        tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        
-        .status-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-        
-        .status-badge.attending {
-            background: rgba(74, 222, 128, 0.15);
-            color: var(--color-success);
-        }
-        
-        .status-badge.declined {
-            background: rgba(248, 113, 113, 0.15);
-            color: var(--color-danger);
-        }
-        
-        .status-badge.pending {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--color-muted);
-        }
-        
-        /* Photos Grid */
-        .photos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 12px;
-        }
-        
-        .photo-item {
-            position: relative;
-            aspect-ratio: 1;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        
-        .photo-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .photo-item .photo-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 8px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            font-size: 0.8rem;
-        }
-        
-        .no-data {
-            color: var(--color-muted);
-            text-align: center;
-            padding: 40px;
-        }
-        
-        .muted { color: var(--color-muted); font-size: 0.85em; }
-        .guest-cells { vertical-align: top; }
-        .guest-response-line { margin-bottom: 4px; }
-        .guest-response-line:last-child { margin-bottom: 0; }
-        
-        /* Loading */
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: var(--color-muted);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .dashboard {
-                padding: 16px;
-            }
-            
-            header {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-            }
-            
-            th, td {
-                padding: 10px 8px;
-                font-size: 0.9rem;
-            }
-        }
-    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>RSVP Administration | Emily &amp; Bryan</title>
+    <link rel="stylesheet" href="admin.css?v=formal-20261220">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="supabase-config.js?v=formal-20261220"></script>
+    <script defer src="admin.js?v=formal-20261220"></script>
 </head>
 <body>
-    <!-- Login Screen -->
-    <div class="login-screen" id="loginScreen">
-        <div class="login-box">
-            <h1>Admin Access</h1>
-            <p>Emily & Bryan's Wedding Dashboard</p>
-            <form id="loginForm">
-                <input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="current-password">
-                <button type="submit">Access Dashboard</button>
-            </form>
-            <p class="login-error" id="loginError">Incorrect password</p>
-        </div>
-    </div>
-    
-    <!-- Dashboard -->
-    <div class="dashboard" id="dashboard">
-        <header>
-            <h1>Wedding Dashboard</h1>
-            <button class="logout-btn" id="logoutBtn">Logout</button>
+    <main>
+        <header class="masthead">
+            <div class="brand"><span class="monogram">E <i>&amp;</i> B</span><span>Castello del Trebbio<br>May 24–27, 2027</span></div>
+            <a href="./">Wedding website <span aria-hidden="true">↗</span></a>
         </header>
-        
-        <!-- Informal RSVP (collapsible) -->
-        <div class="collapsible-section" id="section-informal">
-            <div class="section-header" onclick="toggleSection('section-informal')">
-                <h2>Informal RSVP</h2>
-                <span class="section-toggle">▼</span>
+        <form id="adminLogin" class="panel">
+            <div class="eyebrow">Emily &amp; Bryan</div>
+            <h1>Guest management</h1>
+            <p>Sign in to view your wedding RSVPs.</p>
+            <label for="adminEmail">Email</label>
+            <input id="adminEmail" type="email" autocomplete="username" required>
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" required>
+            <button>Sign in</button>
+        </form>
+        <p id="adminError" role="alert" hidden></p>
+        <section id="dashboard" hidden>
+            <div class="heading">
+                <h1>Final RSVPs</h1>
+                <div class="tools"><span id="lastRefresh"></span><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div>
             </div>
-            <div class="section-body">
-                <div class="stats-table-wrap">
-                    <table>
-                        <tr class="stat-label-row">
-                            <th colspan="3">Invite count</th>
-                            <th colspan="4">Guest count</th>
-                        </tr>
-                        <tr>
-                            <th>Invites</th>
-                            <th>Sent</th>
-                            <th>Received</th>
-                            <th>Accepted</th>
-                            <th>Declined</th>
-                            <th>Not sure</th>
-                            <th>Waiting</th>
-                        </tr>
-                        <tr>
-                            <td><span class="stat-num" id="infInvites">-</span></td>
-                            <td><span class="stat-num" id="infSent">-</span></td>
-                            <td><span class="stat-num" id="infReceived">-</span></td>
-                            <td><span class="stat-num success" id="infAccepted">-</span></td>
-                            <td><span class="stat-num danger" id="infDeclined">-</span></td>
-                            <td><span class="stat-num" id="infNotSure">-</span></td>
-                            <td><span class="stat-num" id="infWaiting">-</span></td>
-                        </tr>
-                    </table>
-                </div>
-                <p class="muted" style="font-size:0.8rem;margin-bottom:16px;">Waiting = guests from sent invitations with no response yet.</p>
-                <div class="section-header" style="cursor:default;padding:0 0 12px;">
-                    <h2 style="font-size:1.1rem;">Responses</h2>
-                    <button class="refresh-btn" onclick="loadPlanningRequests()">Refresh</button>
-                </div>
-                <div class="table-wrapper">
-                    <table id="planningTable">
-                        <thead>
-                            <tr>
-                                <th>Party</th>
-                                <th>Guests</th>
-                                <th>Status</th>
-                                <th>Message</th>
-                                <th>Address</th>
-                                <th>Submitted</th>
-                            </tr>
-                        </thead>
-                        <tbody id="planningTableBody">
-                            <tr><td colspan="6" class="loading">Loading...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="section-header" style="cursor:default;padding:16px 0 12px;">
-                    <h2 style="font-size:1.1rem;">Awaiting response</h2>
-                </div>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Party</th>
-                                <th>Guests</th>
-                                <th>Code</th>
-                                <th>Email</th>
-                                <th>Sent</th>
-                            </tr>
-                        </thead>
-                        <tbody id="pendingTableBody">
-                            <tr><td colspan="5" class="loading">Loading...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+            <p class="summary-line"><strong id="replies"></strong> <span id="outOf"></span> invitations answered <span id="waiting"></span></p>
+            <div class="summary">
+                <section>
+                    <h2>Guests</h2>
+                    <dl>
+                        <div><dt>Attending</dt><dd id="accepted"></dd></div>
+                        <div><dt>Declined</dt><dd id="declined"></dd></div>
+                        <div><dt>Awaiting reply</dt><dd id="pending"></dd></div>
+                        <div><dt>Total invited</dt><dd id="totalInvited"></dd></div>
+                    </dl>
+                </section>
+                <section>
+                    <h2>Venue totals <small>including both hosts</small></h2>
+                    <dl>
+                        <div><dt>Welcome dinner</dt><dd id="welcome"></dd></div>
+                        <div><dt>Wedding &amp; reception</dt><dd id="wedding"></dd></div>
+                        <div><dt>Farewell dinner</dt><dd id="farewell"></dd></div>
+                        <div><dt>On-site requests</dt><dd id="onsite"></dd></div>
+                    </dl>
+                </section>
+                <section>
+                    <h2>Guest logistics</h2>
+                    <dl>
+                        <div><dt>Off-site guests</dt><dd id="offsite"></dd></div>
+                        <div><dt>Station shuttle seats</dt><dd id="seats"></dd></div>
+                        <div><dt>Florence shuttle seats</dt><dd id="florence"></dd></div>
+                        <div><dt>Horseback riding</dt><dd id="horseback"></dd></div>
+                    </dl>
+                </section>
             </div>
-        </div>
-        
-        <!-- Save the date (collapsible) -->
-        <div class="collapsible-section" id="section-save">
-            <div class="section-header" onclick="toggleSection('section-save')">
-                <h2>Save the date</h2>
-                <span class="section-toggle">▼</span>
+            <ul id="formalCounts" class="alerts"></ul>
+            <section class="book">
+                <div class="views" role="group" aria-label="Report view">
+                    <button data-view="households" aria-pressed="true">Invitations</button>
+                    <button data-view="events" aria-pressed="false">Attendance</button>
+                    <button data-view="lodging" aria-pressed="false">Lodging</button>
+                    <button data-view="transport" aria-pressed="false">Travel &amp; activities</button>
+                    <button data-view="notes" aria-pressed="false">Dietary &amp; notes</button>
+                </div>
+                <div class="toolbar">
+                    <input type="search" id="searchGuests" placeholder="Search names or email" aria-label="Search names or email" autocomplete="off">
+                    <select id="filterStatus" aria-label="Filter invitations">
+                        <option value="">All invitations</option><option>Awaiting reply</option><option>All accepted</option><option>Mixed</option><option>All declined</option><option>Host test</option>
+                    </select>
+                    <span id="resultCount" aria-live="polite"></span>
+                    <button type="button" id="saveView">Export view</button>
+                </div>
+                <div class="table-wrap"><table>
+                    <thead><tr id="columns"></tr></thead>
+                    <tbody id="formalRows"></tbody>
+                </table></div>
+                <p id="emptyGuests" hidden>No matching entries in this view.</p>
+            </section>
+            <details class="exports extra"><summary>All reports &amp; exports</summary>
+                <div class="actions">
+                <button type="button" data-export="attendance">Attendance CSV</button>
+                <button type="button" data-export="lodging">Lodging CSV</button>
+                <button type="button" data-export="transport">Transport CSV</button>
+                <button type="button" data-export="guestNeeds">Dietary, beverage and activity CSV</button>
+                <button type="button" data-export="roster">Unissued invitation roster</button>
             </div>
-            <div class="section-body">
-                <div class="stats-table-wrap">
-                    <table>
-                        <tr class="stat-label-row">
-                            <th colspan="2">Invite count</th>
-                        </tr>
-                        <tr>
-                            <th>Invites</th>
-                            <th>Sent</th>
-                        </tr>
-                        <tr>
-                            <td><span class="stat-num" id="saveInvites">-</span></td>
-                            <td><span class="stat-num" id="saveSent">-</span></td>
-                        </tr>
-                    </table>
-                </div>
-                <p class="muted" style="margin-bottom:16px;">No response required — sent for awareness.</p>
-            </div>
-        </div>
-        
-        <!-- Formal RSVP (collapsible) -->
-        <div class="collapsible-section" id="section-formal">
-            <div class="section-header" onclick="toggleSection('section-formal')">
-                <h2>Formal RSVP</h2>
-                <span class="section-toggle">▼</span>
-            </div>
-            <div class="section-body">
-                <div class="stats-table-wrap">
-                    <table>
-                        <tr class="stat-label-row">
-                            <th colspan="3">Invite count</th>
-                            <th colspan="3">Guest count</th>
-                        </tr>
-                        <tr>
-                            <th>Invites</th>
-                            <th>Sent</th>
-                            <th>Received</th>
-                            <th>Accepted</th>
-                            <th>Declined</th>
-                            <th>Waiting</th>
-                        </tr>
-                        <tr>
-                            <td><span class="stat-num" id="forInvites">-</span></td>
-                            <td><span class="stat-num" id="forSent">-</span></td>
-                            <td><span class="stat-num" id="forReceived">-</span></td>
-                            <td><span class="stat-num success" id="forAccepted">-</span></td>
-                            <td><span class="stat-num danger" id="forDeclined">-</span></td>
-                            <td><span class="stat-num" id="forWaiting">-</span></td>
-                        </tr>
-                    </table>
-                </div>
-                <p class="muted" style="font-size:0.8rem;margin-bottom:16px;">Waiting = guests from sent invitations with no response yet.</p>
-                <div class="section-header" style="cursor:default;padding:0 0 12px;">
-                    <h2 style="font-size:1.1rem;">Responses</h2>
-                    <button class="refresh-btn" onclick="loadRSVPs()">Refresh</button>
-                </div>
-                <div class="table-wrapper">
-                    <table id="rsvpTable">
-                        <thead>
-                            <tr>
-                                <th>Party</th>
-                                <th>Guests</th>
-                                <th>Status</th>
-                                <th>Accommodation</th>
-                                <th>Dietary</th>
-                                <th>Message</th>
-                                <th>Submitted</th>
-                            </tr>
-                        </thead>
-                        <tbody id="rsvpTableBody">
-                            <tr><td colspan="7" class="loading">Loading...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Photos (collapsible) -->
-        <div class="collapsible-section" id="section-photos">
-            <div class="section-header" onclick="toggleSection('section-photos')">
-                <h2>Shared photos</h2>
-                <span class="section-toggle">▼</span>
-            </div>
-            <div class="section-body">
-                <div class="stats-table-wrap">
-                    <table>
-                        <tr>
-                            <th>Photos</th>
-                        </tr>
-                        <tr>
-                            <td><span class="stat-num" id="totalPhotos">-</span></td>
-                        </tr>
-                    </table>
-                </div>
-                <button class="refresh-btn" onclick="loadPhotos()" style="margin-bottom:16px;">Refresh</button>
-                <div class="photos-grid" id="photosGrid">
-                    <div class="loading">Loading...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script>
-        // Simple password protection (client-side, for convenience not security)
-        // The real security is in Supabase RLS policies
-        const ADMIN_PASSWORD = 'bryanemily2027';
-        function escapeHtml(s) {
-            if (s == null) return '';
-            const div = document.createElement('div');
-            div.textContent = s;
-            return div.innerHTML;
-        }
-        
-        let allInvitations = [];
-        let allPlanningRequests = [];
-        let allRSVPs = [];
-        let allPhotos = [];
-        
-        // Check if already logged in
-        if (sessionStorage.getItem('adminAuth') === 'true') {
-            showDashboard();
-        }
-        
-        // Login form
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const password = document.getElementById('adminPassword').value;
-            
-            if (password === ADMIN_PASSWORD) {
-                sessionStorage.setItem('adminAuth', 'true');
-                showDashboard();
-            } else {
-                document.getElementById('loginError').style.display = 'block';
-            }
-        });
-        
-        // Logout
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            sessionStorage.removeItem('adminAuth');
-            location.reload();
-        });
-        
-        function showDashboard() {
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('dashboard').classList.add('active');
-            loadAllData();
-        }
-        
-        async function loadAllData() {
-            // Load invitations first (needed for RSVP join)
-            const invSuccess = await loadInvitations();
-            if (!invSuccess) {
-                // Password was wrong - go back to login
-                sessionStorage.removeItem('adminAuth');
-                document.getElementById('loginScreen').classList.remove('hidden');
-                document.getElementById('dashboard').classList.remove('active');
-                document.getElementById('loginError').textContent = 'Invalid admin password';
-                document.getElementById('loginError').style.display = 'block';
-                return;
-            }
-            await Promise.all([
-                loadPlanningRequests(),
-                loadRSVPs(),
-                loadPhotos()
-            ]);
-            updateStats();
-        }
-        
-        async function loadInvitations() {
-            if (!supabaseClient) {
-                console.error('Supabase client not initialized');
-                return false;
-            }
-            
-            try {
-                // Use password-protected RPC function
-                const { data, error } = await supabaseClient
-                    .rpc('admin_get_invitations', { admin_password: ADMIN_PASSWORD });
-                
-                if (error) {
-                    console.error('Error loading invitations:', error);
-                    // Check if it's a password error
-                    if (error.message && error.message.includes('Invalid admin password')) {
-                        return false;
-                    }
-                    return false;
-                }
-                
-                if (data) {
-                    allInvitations = data;
-                }
-                return true;
-            } catch (err) {
-                console.error('Exception loading invitations:', err);
-                return false;
-            }
-        }
-
-        async function loadPlanningRequests() {
-            if (!supabaseClient) {
-                document.getElementById('planningTableBody').innerHTML = '<tr><td colspan="6" class="no-data">Database connection error</td></tr>';
-                return;
-            }
-            try {
-                const { data, error } = await supabaseClient.rpc('admin_get_informal_rsvp', { admin_password: ADMIN_PASSWORD });
-                if (error) {
-                    document.getElementById('planningTableBody').innerHTML = `<tr><td colspan="6" class="no-data">Error: ${error.message}</td></tr>`;
-                    return;
-                }
-                allPlanningRequests = (data || []).map(pr => ({
-                    ...pr,
-                    invitations: allInvitations.find(inv => inv.id === pr.invitation_id) || null
-                }));
-                renderPlanningTable();
-                renderPendingTable();
-            } catch (err) {
-                console.error('Exception loading planning requests:', err);
-                document.getElementById('planningTableBody').innerHTML = '<tr><td colspan="6" class="no-data">Error loading</td></tr>';
-            }
-        }
-        
-        async function loadRSVPs() {
-            if (!supabaseClient) {
-                document.getElementById('rsvpTableBody').innerHTML = '<tr><td colspan="7" class="no-data">Database connection error</td></tr>';
-                return;
-            }
-            try {
-                const { data, error } = await supabaseClient.rpc('admin_get_formal_rsvp', { admin_password: ADMIN_PASSWORD });
-                if (error) {
-                    document.getElementById('rsvpTableBody').innerHTML = `<tr><td colspan="7" class="no-data">Error: ${error.message}</td></tr>`;
-                    return;
-                }
-                allRSVPs = (data && data.length > 0) ? data.map(rsvp => ({
-                    ...rsvp,
-                    invitations: allInvitations.find(inv => inv.id === rsvp.invitation_id) || null
-                })) : [];
-                renderRSVPTable();
-                renderPendingTable();
-            } catch (err) {
-                console.error('Exception loading RSVPs:', err);
-                document.getElementById('rsvpTableBody').innerHTML = `<tr><td colspan="7" class="no-data">Exception: ${err.message}</td></tr>`;
-            }
-        }
-        
-        async function loadPhotos() {
-            if (!supabaseClient) {
-                console.error('Supabase client not initialized');
-                return;
-            }
-            
-            try {
-                const { data, error } = await supabaseClient
-                    .from('shared_photos')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-                
-                if (error) {
-                    console.error('Error loading photos:', error);
-                    return;
-                }
-                
-                if (data) {
-                    allPhotos = data;
-                    console.log('Loaded photos:', data.length);
-                    renderPhotosGrid();
-                }
-            } catch (err) {
-                console.error('Exception loading photos:', err);
-            }
-        }
-        
-        function toggleSection(id) {
-            document.getElementById(id).classList.toggle('collapsed');
-        }
-        
-        function updateStats() {
-            const informalRows = (allInvitations || []).filter(inv => inv.invitation_type === 'informal' && inv.active !== false);
-            const formalRows = (allInvitations || []).filter(inv => inv.invitation_type === 'formal' && inv.active !== false);
-            const saveTheDateRows = (allInvitations || []).filter(inv => inv.invitation_type === 'save_the_date' && inv.active !== false);
-
-            const planningRespondedIds = new Set((allPlanningRequests || []).map(pr => pr.invitation_id));
-            const formalRespondedIds = new Set((allRSVPs || []).map(r => r.invitation_id));
-
-            // Informal: invite counts + guest counts
-            const infInvites = informalRows.length;
-            const infSent = informalRows.filter(inv => inv.sent_at).length;
-            const infReceived = (allPlanningRequests || []).length;
-            let infAccepted = 0, infDeclined = 0, infNotSure = 0;
-            (allPlanningRequests || []).forEach(pr => {
-                let g = pr.guest_responses;
-                if (typeof g === 'string') try { g = JSON.parse(g); } catch(e) { g = []; }
-                (g || []).forEach(guest => {
-                    if (guest.response === 'yes') infAccepted++;
-                    else if (guest.response === 'no') infDeclined++;
-                    else if (guest.response === 'not_sure') infNotSure++;
-                });
-            });
-            const infWaiting = informalRows
-                .filter(inv => inv.sent_at && !planningRespondedIds.has(inv.id))
-                .reduce((sum, inv) => sum + (inv.party_size || (inv.guest_names ? inv.guest_names.length : 0)), 0);
-
-            // Save the date
-            const saveInvites = saveTheDateRows.length;
-            const saveSent = saveTheDateRows.filter(inv => inv.sent_at).length;
-
-            // Formal: invite counts + guest counts
-            const forInvites = formalRows.length;
-            const forSent = formalRows.filter(inv => inv.sent_at).length;
-            const forReceived = (allRSVPs || []).length;
-            let forAccepted = 0, forDeclined = 0;
-            (allRSVPs || []).forEach(rsvp => {
-                let g = rsvp.guest_responses;
-                if (typeof g === 'string') try { g = JSON.parse(g); } catch(e) { g = []; }
-                (g || []).forEach(guest => {
-                    if (guest.attending === true || guest.response === 'yes') forAccepted++;
-                    else forDeclined++;
-                });
-            });
-            const forWaiting = formalRows
-                .filter(inv => inv.sent_at && !formalRespondedIds.has(inv.id))
-                .reduce((sum, inv) => sum + (inv.party_size || (inv.guest_names ? inv.guest_names.length : 0)), 0);
-
-            document.getElementById('infInvites').textContent = infInvites;
-            document.getElementById('infSent').textContent = infSent;
-            document.getElementById('infReceived').textContent = infReceived;
-            document.getElementById('infAccepted').textContent = infAccepted;
-            document.getElementById('infDeclined').textContent = infDeclined;
-            document.getElementById('infNotSure').textContent = infNotSure;
-            document.getElementById('infWaiting').textContent = infWaiting;
-
-            document.getElementById('saveInvites').textContent = saveInvites;
-            document.getElementById('saveSent').textContent = saveSent;
-
-            document.getElementById('forInvites').textContent = forInvites;
-            document.getElementById('forSent').textContent = forSent;
-            document.getElementById('forReceived').textContent = forReceived;
-            document.getElementById('forAccepted').textContent = forAccepted;
-            document.getElementById('forDeclined').textContent = forDeclined;
-            document.getElementById('forWaiting').textContent = forWaiting;
-
-            document.getElementById('totalPhotos').textContent = (allPhotos || []).length;
-        }
-        
-        function renderPlanningTable() {
-            const tbody = document.getElementById('planningTableBody');
-            if (allPlanningRequests.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="no-data">No informal RSVP responses yet</td></tr>';
-                return;
-            }
-            tbody.innerHTML = allPlanningRequests.map(pr => {
-                const partyName = pr.invitations?.party_name || 'Unknown';
-                const partySize = pr.invitations?.guest_names?.length || 0;
-                let guests = pr.guest_responses;
-                if (typeof guests === 'string') {
-                    try { guests = JSON.parse(guests); } catch(e) { guests = []; }
-                }
-                guests = guests || [];
-                const guestLines = guests.map(g => {
-                    const label = g.response === 'yes' ? 'Planning to attend' : g.response === 'no' ? 'Won\'t make it' : 'Still deciding';
-                    const cls = g.response === 'yes' ? 'attending' : g.response === 'no' ? 'declined' : '';
-                    const style = g.response === 'not_sure' ? 'background:#555;color:#fff' : '';
-                    return `<div class="guest-response-line"><span class="status-badge ${cls}" style="${style}">${escapeHtml(g.name)}</span> → ${label}</div>`;
-                }).join('');
-                const summary = guests.length ? `${guests.filter(g => g.response === 'yes').length} yes, ${guests.filter(g => g.response === 'no').length} no, ${guests.filter(g => g.response === 'not_sure').length} not sure` : '-';
-                const date = new Date(pr.submitted_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                const address = (pr.physical_address || '-').replace(/\n/g, ' ');
-                return `<tr>
-                    <td><strong>${escapeHtml(partyName)}</strong><br><span class="muted">${partySize} guest(s)</span></td>
-                    <td class="guest-cells">${guestLines || '-'}</td>
-                    <td>${summary}</td>
-                    <td>${escapeHtml(pr.message || '-')}</td>
-                    <td>${escapeHtml(address)}</td>
-                    <td>${date}</td>
-                </tr>`;
-            }).join('');
-        }
-
-        function renderRSVPTable() {
-            const tbody = document.getElementById('rsvpTableBody');
-            if (allRSVPs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="no-data">No formal RSVPs yet</td></tr>';
-                return;
-            }
-            tbody.innerHTML = allRSVPs.map(rsvp => {
-                const partyName = rsvp.invitations?.party_name || 'Unknown';
-                const partySize = rsvp.invitations?.guest_names?.length || 0;
-                let guests = rsvp.guest_responses;
-                if (typeof guests === 'string') {
-                    try { guests = JSON.parse(guests); } catch(e) { guests = []; }
-                }
-                guests = guests || [];
-                const guestLines = guests.map(g => {
-                    const attending = g.attending === true || g.response === 'yes';
-                    const label = attending ? 'Attending' : 'Declined';
-                    return `<div class="guest-response-line"><span class="status-badge ${attending ? 'attending' : 'declined'}">${escapeHtml(g.name)}</span> → ${label}</div>`;
-                }).join('');
-                const attendingCount = guests.filter(g => g.attending === true || g.response === 'yes').length;
-                const summary = guests.length ? `${attendingCount} attending, ${guests.length - attendingCount} declined` : '-';
-                const date = new Date(rsvp.submitted_at || rsvp.created_at).toLocaleDateString('en-US', {
-                    month: 'short', day: 'numeric', year: 'numeric'
-                });
-                return `
-                    <tr>
-                        <td><strong>${escapeHtml(partyName)}</strong><br><span class="muted">${partySize} guest(s)</span></td>
-                        <td class="guest-cells">${guestLines || '-'}</td>
-                        <td>${summary}</td>
-                        <td>${rsvp.castle_preference || '-'}</td>
-                        <td>${escapeHtml(rsvp.dietary_restrictions || '-')}</td>
-                        <td>${escapeHtml(rsvp.message || '-')}</td>
-                        <td>${date}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-        
-        function renderPendingTable() {
-            const tbody = document.getElementById('pendingTableBody');
-            const planningRespondedIds = new Set(allPlanningRequests.map(r => r.invitation_id));
-            const pending = (allInvitations || []).filter(inv =>
-                inv.invitation_type === 'informal' && (inv.active !== false) && inv.sent_at && !planningRespondedIds.has(inv.id)
-            );
-            if (pending.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="no-data">No sent informal invitations awaiting response.</td></tr>';
-                return;
-            }
-            
-            tbody.innerHTML = pending.map(inv => {
-                const guests = inv.guest_names ? inv.guest_names.join(', ') : '-';
-                const sentAt = inv.sent_at ? new Date(inv.sent_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
-                return `
-                    <tr>
-                        <td><strong>${inv.party_name}</strong></td>
-                        <td>${guests}</td>
-                        <td><code>${inv.code}</code></td>
-                        <td>${inv.email || '-'}</td>
-                        <td>${sentAt}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-        
-        function renderPhotosGrid() {
-            const grid = document.getElementById('photosGrid');
-            
-            if (allPhotos.length === 0) {
-                grid.innerHTML = '<div class="no-data">No photos shared yet</div>';
-                return;
-            }
-            
-            grid.innerHTML = allPhotos.map(photo => `
-                <div class="photo-item">
-                    <img src="${photo.file_url}" alt="${photo.caption || 'Shared photo'}" loading="lazy">
-                    <div class="photo-info">
-                        <strong>${photo.uploader_name}</strong>
-                        ${photo.caption ? `<br>${photo.caption}` : ''}
-                    </div>
-                </div>
-            `).join('');
-        }
-        
-        // Auto-refresh every 60 seconds
-        setInterval(loadAllData, 60000);
-    </script>
+                </details>
+            <details class="extra">
+                <summary>Private castle check-in</summary>
+                <p>Includes all on-site requests. Verify room assignments before sharing only confirmed guests with the castle.</p>
+                <button type="button" id="checkinExport">Download private check-in CSV</button>
+            </details>
+            <details class="extra"><summary>Earlier replies &amp; mailing addresses</summary>
+            <p id="informalCount"></p>
+            <div class="actions"><button type="button" data-export="informal">Informal replies and addresses CSV</button></div>
+            <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Household</th><th scope="col">Informal reply</th><th scope="col">Email</th><th scope="col">Mailing address</th></tr></thead>
+                <tbody id="informalRows"></tbody>
+            </table></div>
+            <button type="button" data-export="legacyFormal" id="legacyFormalButton" hidden>Historical formal replies JSON</button>
+            </details>
+            <details class="extra"><summary>Guest photos</summary>
+            <p id="photoStatus"></p>
+            <div id="adminPhotos" class="admin-photos"></div>
+            </details>
+        </section>
+    </main>
 </body>
 </html>
-

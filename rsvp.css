@@ -1,0 +1,39 @@
+#rsvp, #partyName, #rsvpThanks, #formError {
+    scroll-margin-top: 5rem;
+}
+
+#rsvp fieldset, #rsvp .form-group, #rsvp select, #rsvp input {
+    min-width: 0;
+}
+
+#rsvp fieldset:not(.guest-card) {
+    border: 0;
+}
+
+#rsvp .formal-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#rsvp .guest-list { margin-bottom: 0; }
+#rsvp legend.guest-name { padding: 0 6px; }
+#rsvp .form-hint { margin-bottom: 0; }
+#rsvp .guest-summary li { margin-bottom: 8px; }
+#inviteCode { text-transform: uppercase; }
+
+#rsvp .guest-summary {
+    list-style: none;
+    margin: 16px 0;
+}
+
+#rsvp .rsvp-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#rsvp [hidden], #photos [hidden] {
+    display: none;
+}

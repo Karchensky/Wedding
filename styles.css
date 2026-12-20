@@ -77,6 +77,19 @@ a {
     transition: var(--transition-smooth);
 }
 
+a[href^="https://"], a[href^="http://"] {
+    color: var(--color-olive-dark);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+a[href^="https://"]:is(:hover, :focus-visible),
+a[href^="http://"]:is(:hover, :focus-visible) {
+    color: var(--color-terracotta-dark);
+    text-decoration-thickness: 2px;
+}
+
 /* Container */
 .container {
     width: 100%;
@@ -1060,6 +1073,7 @@ a {
     color: var(--color-text);
 }
 
+.form-group input[type="date"],
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group select,
